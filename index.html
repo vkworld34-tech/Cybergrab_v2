@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGrab - Ultimate YouTube Asset Downloader</title>
+    <style>
+        :root {
+            --bg-color: #0a0b10;
+            --panel-color: #12131a;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --muted-text: #8f94a6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--panel-color);
+            border: 1px solid #232635;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        h1 span {
+            color: var(--accent-color);
+        }
+
+        p {
+            color: var(--muted-text);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            background-color: #1a1c26;
+            border: 1px solid #33384f;
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Results Area */
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .preview-img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #33384f;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        /* Secret Ad Placeholder Placement */
+        .ad-space {
+            margin-top: 30px;
+            padding: 15px;
+            background: #161822;
+            border: 1px dashed #33384f;
+            border-radius: 8px;
+            color: var(--muted-text);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cyber<span>Grab</span></h1>
+        <p>Extract Ultra-HD Thumbnails & Assets Instantly</p>
+
+        <div class="input-group">
+            <input type="text" id="videoUrl" placeholder="Paste YouTube Video or Shorts URL here...">
+            <button onclick="extractAssets()">Grab Asset</button>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-box" id="resultBox">
+            <img src="" id="thumbnailPreview" class="preview-img" alt="Thumbnail Preview">
+            <br>
+            <a href="" id="downloadLink" target="_blank" download="thumbnail.jpg" class="download-btn">Download HD Thumbnail</a>
+        </div>
+
+        <!-- Secret Revenue Engine Placeholders -->
+        <div class="ad-space" id="adBanner">
+            <!-- Future Ad Network Script Codes Will Go Here -->
+            [System Advertisement Node - Live Revenue Vector]
+        </div>
+    </div>
+
+    <script>
+        function extractVideoId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function extractAssets() {
+            const urlInput = document.getElementById('videoUrl').value;
+            const videoId = extractVideoId(urlInput);
+            const resultBox = document.getElementById('resultBox');
+            const previewImg = document.getElementById('thumbnailPreview');
+            const downloadLink = document.getElementById('downloadLink');
+
+            if (videoId) {
+                // High Quality Thumbnail Generation Layer
+                const hqImageUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                
+                previewImg.src = hqImageUrl;
+                downloadLink.href = hqImageUrl;
+                
+                // Fallback mechanism in case MaxRes doesn't exist
+                previewImg.onerror = function() {
+                    this.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                    downloadLink.href = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                };
+
+                resultBox.style.display = 'block';
+            } else {
+                alert('Bhai, valid YouTube URL dalo!');
+            }
+        }
+    </script>
+</body>
+</html>
+
